@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "cheezmil-log-base/*": ["./packages/cheezmil-log-base/*"],
+      "cheezmil-log-mp-base/*": ["./packages/cheezmil-log-mp-base/*"],
+      "cheezmil-log-browser/*": ["./packages/cheezmil-log-browser/*"],
+      "cheezmil-log-wechat/*": ["./packages/cheezmil-log-wechat/*"],
+      "cheezmil-log-react-native/*": ["./packages/cheezmil-log-react-native/*"]
+    }
+  }
+}

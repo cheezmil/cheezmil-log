@@ -1,0 +1,47 @@
+import { Tooltip } from 'antd'
+
+## 使用を開始#start-using
+
+### ステップ 1#step-1
+
+プロジェクトに依存関係をインストールします：
+
+:::code-group
+
+```bash yarn
+yarn add @cheezmil/cheezmil-log-react-native@latest
+```
+
+```bash npm
+npm install @cheezmil/cheezmil-log-react-native@latest
+```
+
+:::
+
+### ステップ 2#step-2
+
+エントリーファイルでSDKをインポートしてインスタンス化します。[設定オプション]({VITE_SDK_RN_REPO})を使用してSDKの動作をカスタマイズできます：
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+`@react-native-async-storage/async-storage`を使用している場合、独立した[プラグイン]({VITE_PLUGIN_RN_STORAGE})を提供しています：
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+import RNAsyncStoragePlugin from '@cheezmil/cheezmil-log-plugin-rn-async-storage';
+
+CheezmilLog.registerPlugin(new RNAsyncStoragePlugin())
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+以上がReact NativeプロジェクトにCheezmilLogを導入する全手順です。導入完了後、トップメニューの<Tooltip title="メニューはデフォルトで非表示、デプロイ後に表示されます" color="purple"><a href="javascript:void(0)">デバッグを開始</a></Tooltip>をクリックして使用開始！ 

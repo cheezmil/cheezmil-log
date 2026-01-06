@@ -1,0 +1,65 @@
+node_modules/
+dist/
+coverage
+
+.DS_Store
+.cache
+.nx
+.turbo
+.vite
+.next
+.svelte-kit
+.parcel-cache
+
+# Log files
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Environment files (secrets / local config)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Runtime artifacts
+*.pid
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw*
+
+# custom
+.cheezmil-log/
+.runtime/
+log/
+data/
+
+
+
+# lockfiles (repo uses pnpm)
+package-lock.json
+npm-shrinkwrap.json
+
+# legacy local config (migrated to user home: ~/.cheezmil-log/config.yml)
+config.json
+
+# cheezmil-log specific runtime outputs
+cheezmil-log-be/bin/dist/
+cheezmil-log-be/bin/dist__backup__*/
+cheezmil-log-be/bin/log/
+cheezmil-log-be/bin/data/
+cheezmil-log-be/data/*.db
+cheezmil-log-be/.runtime/
+
+# cheezmil-log-be npm CLI platform binaries (should not be committed)
+cheezmil-log-cli/platforms/**/bin/

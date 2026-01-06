@@ -1,0 +1,95 @@
+
+import { Tooltip } from 'antd'
+
+## Getting Started#start-using
+import mpPanelImg from '@/assets/image/screenshot/mp-panel.png'
+
+### Step 1#step-1
+
+Install the dependencies in your project. We provide SDKs for multiple mini-program platforms. Please install according to your needs:
+
+:::code-group
+
+```bash wechat
+yarn add @cheezmil/cheezmil-log-wechat@latest
+```
+
+```bash alipay
+yarn add @cheezmil/cheezmil-log-alipay@latest
+```
+
+```bash uniapp
+yarn add @cheezmil/cheezmil-log-uniapp@latest
+```
+
+```bash taro
+yarn add @cheezmil/cheezmil-log-taro@latest
+```
+
+:::
+
+
+### Step 2#step-2
+
+Add the CheezmilLog service domain to the HTTP and WebSocket request whitelist in the mini-program. Note: Except for the development environment, mini-programs require the use of HTTPS and WSS protocols:
+
+```
+https://<your-cheezmillog-host>
+wss://<your-cheezmillog-host>
+```
+
+### Step 3#step-3
+
+Import the SDK in the entry file and instantiate it. You can customize the behavior of the SDK through [configuration](./cheezmillog#constructor) options:
+
+:::code-group
+
+```js wechat
+import CheezmilLog from '@cheezmil/cheezmil-log-wechat';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js alipay
+import CheezmilLog from '@cheezmil/cheezmil-log-alipay';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js uniapp
+import CheezmilLog from '@cheezmil/cheezmil-log-uniapp';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js taro
+import CheezmilLog from '@cheezmil/cheezmil-log-taro';
+import Taro from '@tarojs/taro';
+
+const $cheezmilLog = new CheezmilLog({
+  taro: Taro,
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+:::
+
+### Debugging panel#debugging
+
+Call the `showPanel()` method on the created CheezmilLog instance to pop up a debugging menu for assistance with debugging:
+
+<a href={mpPanelImg} target="_blank">
+  <img src={mpPanelImg} style={{ maxWidth: 320 }} />
+</a>
+
+That's the complete process to integrate CheezmilLog into a mini-program project.

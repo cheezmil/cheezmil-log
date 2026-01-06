@@ -1,0 +1,15 @@
+bin/dist
+bin/config.json
+bin/__debug_bin
+bin/data.db
+bin/data
+bin/log
+bin_back
+log
+*/__debug_bin*
+.runtime
+.runtime/
+.vscode
+vendor
+script
+.idea

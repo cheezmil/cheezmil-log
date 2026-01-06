@@ -1,0 +1,13 @@
+{
+  "name": "entry",
+  "version": "0.0.1",
+  "description": "Please describe the basic information.",
+  "main": "",
+  "author": "",
+  "license": "",
+  "dependencies": {
+    "@huolala/cheezmil-log-harmony": "file:../library",
+    "@ohos/axios": "^2.2.0"
+  },
+  "devDependencies": {}
+}

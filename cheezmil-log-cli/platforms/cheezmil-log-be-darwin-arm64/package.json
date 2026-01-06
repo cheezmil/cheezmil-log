@@ -1,0 +1,19 @@
+{
+  "name": "@cheezmil/cheezmil-log-be-darwin-arm64",
+  "version": "0.0.1",
+  "description": "Platform binary for @cheezmil/cheezmil-log-be (darwin-arm64)",
+  "license": "Apache-2.0",
+  "os": [
+    "darwin"
+  ],
+  "cpu": [
+    "arm64"
+  ],
+  "files": [
+    "bin/cheezmil-log-be"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
+

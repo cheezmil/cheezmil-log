@@ -1,0 +1,201 @@
+.ant-layout-header {
+  .menu-item {
+    padding: 8px 12px;
+    color: #3a3a3a;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all ease-out 0.1s;
+    user-select: none;
+    &:hover {
+      color: @primary-color !important;
+    }
+  }
+  a {
+    color: #3a3a3a;
+  }
+  a:visited {
+    color: #3a3a3a;
+  }
+}
+.nav-menu {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+
+  &.pc {
+    .menu-item.action + .menu-item.action {
+      margin-left: 16px;
+    }
+  }
+  &.mobile {
+    display: none;
+  }
+  .menu-hamburger {
+    display: flex;
+    align-items: center;
+    height: var(--header-height);
+    background-color: transparent;
+    border: none;
+    @width: 16px;
+    .hamburger-box {
+      position: relative;
+      width: @width;
+      height: @width;
+      // overflow: hidden;
+      .hamburger-item {
+        position: absolute;
+        left: 0;
+        width: @width;
+        height: 2px;
+        background-color: #aaa;
+        transition: all ease 0.3s;
+        &.top {
+          top: 0;
+        }
+        &.middle {
+          top: 50%;
+          margin-top: -1px;
+        }
+        &.bottom {
+          bottom: 0;
+        }
+      }
+    }
+    &.is-expanded {
+      .hamburger-item {
+        transform-origin: left center;
+        @multiple: 1.25;
+        &.top {
+          width: @multiple * @width;
+          transform: rotate(45deg);
+        }
+        &.middle {
+          transform: translate(-@width);
+          opacity: 0;
+        }
+        &.bottom {
+          width: @multiple * @width;
+          transform: rotate(-45deg);
+        }
+      }
+    }
+  }
+  .divider-bg {
+    background: rgba(17, 24, 39, 0.18);
+  }
+
+  .menu-item.action {
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid fade(@primary-color, 20%);
+    background: fade(@primary-color, 6%);
+    box-shadow: 0 0 0 1px fade(@primary-color, 6%) inset;
+    transition: transform 120ms ease-out, border-color 120ms ease-out,
+      background-color 120ms ease-out;
+    &:hover {
+      transform: translateY(-1px);
+      border-color: fade(@primary-color, 45%);
+      background: fade(@primary-color, 10%);
+      color: fade(@primary-color, 95%) !important;
+    }
+  }
+
+  .menu-item.settings {
+    padding: 6px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    transition: border-color 120ms ease-out, background-color 120ms ease-out;
+    &:hover {
+      border-color: fade(@primary-color, 25%);
+      background-color: fade(@primary-color, 8%);
+      color: fade(@primary-color, 95%) !important;
+    }
+  }
+}
+.fixed-menu {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: var(--header-height);
+  width: 100%;
+  height: calc(100vh - var(--header-height));
+  padding: 12px 24px;
+  background-color: var(--light-background);
+  font-size: 14px;
+  overflow-y: auto;
+  > * {
+    display: block;
+    border-bottom: 1px solid #ddd;
+    &:last-child {
+      border-bottom: none;
+    }
+  }
+  .menu-item {
+    padding-block: 12px;
+  }
+}
+.fixed-menu-fade-enter-active,
+.fixed-menu-fade-exit-active {
+  transition: all ease-out 200ms;
+}
+
+.fixed-menu-fade-enter {
+  transform: translateY(-64px);
+  opacity: 0;
+}
+.fixed-menu-fade-enter-active,
+.fixed-menu-fade-exit {
+  transform: translateY(0px);
+  opacity: 1;
+}
+.fixed-menu-fade-exit-active {
+  transform: translateY(-64px);
+  opacity: 0;
+}
+
+@media (max-width: 1024px) {
+  .nav-menu {
+    &.pc {
+      display: none;
+    }
+    &.mobile {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+    }
+  }
+  .fixed-menu {
+    display: block;
+  }
+}
+
+.dark {
+  .ant-layout-header {
+    .menu-item,
+    a {
+      color: #ddd;
+    }
+    a:visited {
+      color: #ddd;
+    }
+  }
+  .nav-menu {
+    .divider-bg {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    .menu-item.action {
+      border-color: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18) inset;
+      &:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+  .fixed-menu {
+    background-color: var(--dark-background);
+    > * {
+      border-color: #666;
+    }
+  }
+}

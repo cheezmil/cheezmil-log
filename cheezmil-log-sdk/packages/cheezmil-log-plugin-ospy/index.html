@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande',
+          'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+        font-size: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      src="https://example.com"
+      frameborder="0"
+      style="width: 100vw; height: 100vh"
+    ></iframe>
+    <script type="module">
+      import OSpy from './src';
+      window.oSpy = new OSpy({
+        lang: 'zh',
+        // autoRender: false,
+        // primaryColor: 'darkgreen',
+        // exportButtonText: '下载数据',
+        // onExportButtonClick: async (data) => {
+        //   await new Promise((r) => {
+        //     setTimeout(r, 3000);
+        //   });
+        //   console.log(data);
+        // },
+      });
+    </script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/@huolala-tech/cheezmil-log-plugin-ospy#manual"></script> -->
+  </body>
+</html>

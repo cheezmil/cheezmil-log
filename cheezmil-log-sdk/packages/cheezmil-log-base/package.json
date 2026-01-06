@@ -1,0 +1,48 @@
+{
+  "name": "@cheezmil/cheezmil-log-base",
+  "version": "0.0.1",
+  "description": "The common utils of CheezmilLog.",
+  "dependencies": {
+    "zod": "^3.24.2",
+    "@cheezmil/cheezmil-log-types": "workspace:*"
+  },
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "clean": "node -e \"console.log('skip clean: deletion is disabled in this repo')\""
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://www.cheezmillog.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cheezmil/cheezmil-log.git",
+    "directory": "packages/cheezmil-log-base"
+  },
+  "bugs": {
+    "url": "https://github.com/cheezmil/cheezmil-log/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "browserslist": [
+    "chrome > 75",
+    "safari > 12",
+    "> 0.1%",
+    "not dead",
+    "not op_mini all"
+  ],
+  "keywords": [
+    "cheezmillog",
+    "debug",
+    "remote",
+    "inspect",
+    "devtools",
+    "reactnative"
+  ]
+}

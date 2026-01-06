@@ -1,0 +1,23 @@
+### Relation of the O-Spy and CheezmilLog? #difference
+
+O-Spy is built on top of the capabilities of [CheezmilLog](/) and its plugin ecosystem. Specifically, it packages the following three dependencies:
+
+- `@cheezmil/cheezmil-log-browser`;
+- `@cheezmil/cheezmil-log-plugin-rrweb`;
+- `@cheezmil/cheezmil-log-plugin-data-harbor`;
+
+The key differences between O-Spy and CheezmilLog are as follows:
+
+|                            | O-Spy                      | CheezmilLog |
+| -------------------------- | -------------------------- | ------- |
+| Requires deployment        | No                         | Yes     |
+| Online real-time debugging | ❌                          | ✅       |
+| Offline replay debugging   | ✅                          | ✅       |
+| Data upload                | 🟡 Handled manually         | ✅       |
+| Data download              | ✅                          | ✅       |
+
+### Where does the data recorded by O-Spy store? #where-data-stored
+
+All data is stored locally on the user's device, and will not be uploaded to any third-party server.
+
+The storage strategy: O-Spy stores data in an array in memory. When the volume of data in the array reaches a critical value, the data will be written to a temporary file. The critical value is 10M by default (click [here](https://github.com/cheezmil/cheezmil-log/blob/main/packages/cheezmil-log-plugin-data-harbor/src/harbor/blob.ts#L18) to view the source code). When the page is refreshed, all data will be destroyed.

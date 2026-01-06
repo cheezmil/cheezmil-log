@@ -1,0 +1,94 @@
+
+import { Tooltip } from 'antd'
+import mpPanelImg from '@/assets/image/screenshot/mp-panel.png'
+
+## 开始使用#start-using
+
+### 第一步#step-1
+
+在项目中安装依赖。我们提供了多种小程序平台的 SDK，请根据需要安装：
+
+:::code-group
+
+```bash wechat
+yarn add @cheezmil/cheezmil-log-wechat@latest
+```
+
+```bash alipay
+yarn add @cheezmil/cheezmil-log-alipay@latest
+```
+
+```bash uniapp
+yarn add @cheezmil/cheezmil-log-uniapp@latest
+```
+
+```bash taro
+yarn add @cheezmil/cheezmil-log-taro@latest
+```
+
+:::
+
+### 第二步#step-2
+
+将 CheezmilLog 服务域名填入小程序的 HTTP、WebSocket 请求白名单中。注意：除开发环境外，小程序强制要求使用 HTTPS 和 WSS 协议：
+
+```
+https://<your-cheezmillog-host>
+wss://<your-cheezmillog-host>
+```
+
+### 第三步#step-3
+
+在入口文件中引入 SDK 并实例化，可通过 [配置项]({VITE_SDK_WECHAT_REPO}) 自定义 SDK 的行为：
+
+:::code-group
+
+```js wechat
+import CheezmilLog from '@cheezmil/cheezmil-log-wechat';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js alipay
+import CheezmilLog from '@cheezmil/cheezmil-log-alipay';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js uniapp
+import CheezmilLog from '@cheezmil/cheezmil-log-uniapp';
+
+const $cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+```js taro
+import CheezmilLog from '@cheezmil/cheezmil-log-taro';
+import Taro from '@tarojs/taro';
+
+const $cheezmilLog = new CheezmilLog({
+  taro: Taro,
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+:::
+
+## 调试菜单#menus
+
+调用 `$cheezmilLog.showPanel()` 方法可以弹出调试菜单：
+
+<a href={mpPanelImg} target="_blank">
+  <img src={mpPanelImg} style={{ maxWidth: 320 }} />
+</a>
+
+以上就是在小程序项目中接入 CheezmilLog 的全部流程，接入完成后点击顶部菜单 <Tooltip title="菜单默认隐藏，部署后可见" color="purple"><a href="javascript:void(0)">开始调试</a></Tooltip> 使用！

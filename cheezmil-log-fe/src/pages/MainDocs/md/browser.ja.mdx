@@ -1,0 +1,139 @@
+import { Tooltip } from 'antd'
+import extensionDesc from '@/assets/image/screenshot/extension-en.png';
+import debugBaidu from '@/assets/image/screenshot/debug-baidu.png';
+
+## オンライン体験#online
+
+> 完全なコードを表示するにはクリックしてください: [Codesandbox](https://codesandbox.io/p/sandbox/cheezmil-log-with-react-k3pzzt)
+
+<iframe
+  width="100%"
+  src="https://codesandbox.io/embed/k3pzzt?view=editor+%2B+preview&module=%2Fpublic%2Findex.html"
+  title="cheezmil-log-with-react"
+  allow="accelerometer; ambient-light-sensor; camera; encrypted-media; geolocation; gyroscope; hid; microphone; midi; payment; usb; vr; xr-spatial-tracking"
+  sandbox="allow-forms allow-modals allow-popups allow-presentation allow-same-origin allow-scripts"
+/>
+
+## 使用方法#usage
+
+### script タグで導入#script-usage
+
+#### ステップ1#script-usage-step-1
+
+クライアントプロジェクトに `<script>` をロードします:
+
+```html
+<!-- CheezmilLog SDK -->
+<script crossorigin="anonymous" src="{deployUrl}/cheezmil-log/index.min.js"></script>
+
+<!-- プラグイン（必須ではありませんが、使用を推奨します） -->
+<script crossorigin="anonymous" src="{deployUrl}/plugin/data-harbor/index.min.js"></script>
+<script crossorigin="anonymous" src="{deployUrl}/plugin/rrweb/index.min.js"></script>
+```
+
+#### ステップ2#script-usage-step-2
+
+CheezmilLog とプラグインを初期化します。[設定オプション]({VITE_SDK_BROWSER_REPO})を使用して SDK の動作をカスタマイズできます:
+
+<blockquote>
+  <details>
+    <summary>プラグインが提供する機能は？</summary>
+    <div>
+      [DataHarborPlugin]({VITE_PLUGIN_DATA_HARBOR}) と [RRWebPlugin]({VITE_PLUGIN_RRWEB}) の2つのプラグインは、CheezmilLog の機能を拡張するためのものです:
+      - **DataHarborPlugin**：CheezmilLog 自体はオンラインモードのみをサポートしており、デバッグ中はクライアントとデバッグエンドポイントが同時にオンラインである必要があります。DataHarborPlugin により、CheezmilLog でオフラインデバッグが可能になります。詳細については[オフラインログ](./offline-log)を参照してください。
+      - **RRWebPlugin**：[rrweb](https://github.com/rrweb-io/rrweb/blob/master/guide.ja.md) を使用してユーザー操作を記録します。通常は DataHarborPlugin と組み合わせて使用されます。
+
+      独自の CheezmilLog プラグインを開発することも可能です！ 
+    </div>
+  </details>
+</blockquote>
+
+```html
+<script>
+  window.$harbor = new DataHarborPlugin();
+  window.$rrweb = new RRWebPlugin();
+
+  [window.$harbor, window.$rrweb].forEach(p => {
+    CheezmilLog.registerPlugin(p)
+  })
+
+  window.$cheezmilLog = new CheezmilLog();
+</script>
+```
+
+### ESM で導入#esm-usage
+
+#### ステップ1#esm-usage-step-1
+
+:::code-group
+
+```bash yarn
+yarn add @cheezmil/cheezmil-log-browser @cheezmil/cheezmil-log-plugin-data-harbor @cheezmil/cheezmil-log-plugin-rrweb
+```
+
+```bash npm
+npm install @cheezmil/cheezmil-log-browser @cheezmil/cheezmil-log-plugin-data-harbor @cheezmil/cheezmil-log-plugin-rrweb
+```  
+
+:::
+
+#### ステップ2#esm-usage-step-2
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-browser';
+import DataHarborPlugin from '@cheezmil/cheezmil-log-plugin-data-harbor';
+import RRWebPlugin from '@cheezmil/cheezmil-log-plugin-rrweb';  
+
+window.$harbor = new DataHarborPlugin();
+window.$rrweb = new RRWebPlugin();
+
+[window.$harbor, window.$rrweb].forEach(p => {
+  CheezmilLog.registerPlugin(p);
+})  
+
+// ESM モードではデプロイアドレスを自動的に解析できないため、以下のパラメーターを手動で設定する必要があります
+window.$cheezmilLog = new CheezmilLog({
+  api: "{deployPath}",
+  clientOrigin: "{deployUrl}",
+  enableSSL: {enableSSL},
+});
+```
+
+以上で、ブラウザプロジェクトで CheezmilLog を使用するためのすべての手順が完了です。ページの上部メニューをクリックして <Tooltip title="メニューはデフォルトでは非表示です。" color="purple"><a href="javascript:void(0)">開始デバッグ</a></Tooltip> を使用してください！
+
+## フレームワークで統合#framework
+
+CheezmilLog は、主要なフレームワークの統合ガイドを CodeSandbox プラットフォームで公開しています。オンラインで体験できます:
+
+- **React**：[CodeSandbox - CheezmilLog in React](https://codesandbox.io/p/sandbox/cheezmil-log-with-react-k3pzzt)
+- **Vue**：[CodeSandbox - CheezmilLog in Vue](https://codesandbox.io/p/sandbox/cheezmil-log-with-vue-ft35qs)
+- **Svelte**：[CodeSandbox - CheezmilLog in Svelte](https://codesandbox.io/p/sandbox/cheezmil-log-with-svelte-p6mxd6)
+- **Angular**：[CodeSandbox - CheezmilLog in Angular](https://codesandbox.io/p/sandbox/cheezmil-log-with-angular-6wg3ps)
+- **Nextjs**：[CodeSandbox - CheezmilLog in Nextjs](https://codesandbox.io/p/sandbox/cheezmil-log-with-nextjs-5htxv5)
+- **Nuxtjs**：[CodeSandbox - CheezmilLog in Nuxtjs](https://codesandbox.io/p/sandbox/cheezmil-log-with-nuxtjs-8znq22)
+
+## ブラウザ拡張機能#extension
+
+CheezmilLog は、コードを統合することなく、任意のウェブページで CheezmilLog を使用できるブラウザ拡張機能を提供しています！
+
+はい、その通りです！CheezmilLog のブラウザ拡張機能を使用すれば、ほぼすべてのウェブページをデバッグできます！（CSP ポリシーが設定されている一部のウェブサイトでは動作しない場合があります）
+
+### インストール#install-extension
+
+- [Chrome ウェブストア](https://chromewebstore.google.com/detail/cheezmillog/kpfigmbgeedkgnjnlpilghiffepahlmk) からワンクリックでインストールするか、
+- [ブラウザ拡張機能](https://github.com/cheezmil/cheezmil-log-extension/tree/main/packages/online-cheezmillog-extension) リポジトリにアクセスし、README ドキュメントに従って手動でインストールしてください。
+
+### パネルパラメーター#extension-panel
+
+<a href={extensionDesc} target="_blank">
+  <img src={extensionDesc} />
+</a>  
+
+<blockquote>
+  <details>
+    <summary>参考示例：バイデン大統領のホームページをデバッグ</summary>
+    <a href={debugBaidu} target="_blank">
+      <img src={debugBaidu} />
+    </a>
+  </details>
+</blockquote>

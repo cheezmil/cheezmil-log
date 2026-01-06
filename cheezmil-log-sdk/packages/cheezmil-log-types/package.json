@@ -1,0 +1,26 @@
+{
+  "name": "@cheezmil/cheezmil-log-types",
+  "version": "0.0.1",
+  "description": "Types for CheezmilLog SDK",
+  "license": "MIT",
+  "types": "index.d.ts",
+  "files": [
+    "lib",
+    "index.d.ts"
+  ],
+  "homepage": "https://www.cheezmillog.org/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cheezmil/cheezmil-log.git",
+    "directory": "packages/cheezmil-log-types"
+  },
+  "bugs": {
+    "url": "https://github.com/cheezmil/cheezmil-log/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@cheezmil/cheezmil-log-base": "workspace:*"
+  }
+}

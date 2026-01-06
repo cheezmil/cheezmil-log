@@ -1,0 +1,20 @@
+{
+  "name": "@huolala/cheezmil-log-harmony",
+  "version": "0.0.1",
+  "description": "CheezmilLog 可以用于远程调试 WEB / 小程序 / 鸿蒙等环境应用的开发者工具",
+  "main": "Index.ets",
+  "author": "Blucas",
+  "license": "MIT",
+  "repository": "https://github.com/cheezmil/cheezmil-log/",
+  "homepage": "https://cheezmillog.org",
+  "keywords": [
+    "CheezmilLog",
+    "debug",
+    "remote",
+    "devtool"
+  ],
+  "dependencies": {},
+  "devDependencies": {
+    "@ohos/axios": "^2.1.0"
+  }
+}

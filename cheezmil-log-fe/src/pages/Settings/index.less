@@ -1,0 +1,53 @@
+.settings-page {
+  padding: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+
+  &__title {
+    margin: 0 0 16px 0 !important;
+    letter-spacing: 0.2px;
+  }
+
+  &__section-title {
+    margin: 0 0 8px 0 !important;
+    letter-spacing: 0.2px;
+  }
+
+  &__section {
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(17, 24, 39, 0.03);
+    border: 1px solid rgba(17, 24, 39, 0.06);
+  }
+
+  &__card {
+    border-radius: 14px;
+    box-shadow: 0 10px 26px rgba(17, 24, 39, 0.06);
+    border: 1px solid rgba(17, 24, 39, 0.06);
+    background: rgba(255, 255, 255, 0.92);
+  }
+
+  &__subtext {
+    margin-top: 4px;
+    color: rgba(17, 24, 39, 0.55);
+    font-size: 12px;
+    line-height: 1.5;
+  }
+}
+
+.dark {
+  .settings-page {
+    &__card {
+      background: rgba(17, 24, 39, 0.55);
+      border-color: rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+    &__section {
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+    &__subtext {
+      color: rgba(255, 255, 255, 0.65);
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@cheezmil/cheezmil-log-be-win32-x64",
+  "version": "0.0.1",
+  "description": "Platform binary for @cheezmil/cheezmil-log-be (win32-x64)",
+  "license": "Apache-2.0",
+  "os": [
+    "win32"
+  ],
+  "cpu": [
+    "x64"
+  ],
+  "files": [
+    "bin/cheezmil-log-be.exe"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
+

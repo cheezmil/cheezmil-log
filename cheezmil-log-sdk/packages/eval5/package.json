@@ -1,0 +1,17 @@
+{
+  "name": "@cheezmil/eval5",
+  "version": "0.0.1",
+  "description": "Vendored eval5 (ES5 JavaScript interpreter) for Cheezmil workspace usage",
+  "license": "MIT",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "umd",
+    "LICENSE"
+  ]
+}

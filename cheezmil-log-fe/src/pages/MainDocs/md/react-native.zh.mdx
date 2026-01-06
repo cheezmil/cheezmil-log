@@ -1,0 +1,48 @@
+
+import { Tooltip } from 'antd'
+
+## 开始使用#start-using
+
+### 第一步#step-1
+
+在项目中安装依赖：
+
+:::code-group
+
+```bash yarn
+yarn add @cheezmil/cheezmil-log-react-native@latest
+```
+
+```bash npm
+npm install @cheezmil/cheezmil-log-react-native@latest
+```
+
+:::
+
+### 第二步#step-2
+
+在入口文件中引入 SDK 并实例化，可通过 [配置项]({VITE_SDK_RN_REPO}) 自定义 SDK 的行为：
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+如果你使用 `@react-native-async-storage/async-storage`，我们提供了独立的 [插件]({VITE_PLUGIN_RN_STORAGE})：
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+import RNAsyncStoragePlugin from '@cheezmil/cheezmil-log-plugin-rn-async-storage';
+
+CheezmilLog.registerPlugin(new RNAsyncStoragePlugin())
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+以上就是在 React Native 项目中接入 CheezmilLog 的全部流程，接入完成后点击顶部菜单 <Tooltip title="菜单默认隐藏，部署后可见" color="purple"><a href="javascript:void(0)">开始调试</a></Tooltip> 使用！

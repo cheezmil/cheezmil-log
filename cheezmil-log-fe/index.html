@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CheezmilLog</title>
+    <base href="/" />
+    <link rel="icon" type="image/webp" href="/favicon.webp" />
+    <script>
+      // NOTE: This is a BrowserRouter SPA. `location.pathname` changes with routes,
+      // so using it as deploy base will break static assets loading (e.g. /room-list/shiki/...).
+      const baseHref = (document.querySelector('base')?.getAttribute('href') || '/')
+        .trim()
+        .replace(/\/+$/, '');
+      const basePath = baseHref === '/' ? '' : baseHref;
+
+      // Keep backward-compatible globals used by existing code.
+      // e.g. `${location.protocol}//${window.DEPLOY_BASE_PATH}`
+      window.DEPLOY_BASE_PATH = location.host + basePath;
+
+      const sourceBaseUrl = location.origin + basePath;
+
+      const loadScript = (src, cb) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = () => {
+          cb && cb();
+        };
+        document.head.appendChild(script);
+      };
+
+      // shiki
+      const shikiSDK = sourceBaseUrl + '/shiki/dist/index.jsdelivr.iife.js';
+      const shikiCDN = sourceBaseUrl + '/shiki';
+      loadScript(shikiSDK, () => {
+        window.shiki.setCDN(shikiCDN);
+      });
+    </script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script src="/src/main.tsx" type="module"></script>
+  </body>
+</html>

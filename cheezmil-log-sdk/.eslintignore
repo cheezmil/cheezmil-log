@@ -1,0 +1,7 @@
+*.config.[jt]s
+*.config.mjs
+.eslintrc.js
+dist/
+tests/
+types/
+modernizr.js

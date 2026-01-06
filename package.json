@@ -1,0 +1,10 @@
+{
+  "name": "cheezmil-log-root",
+  "private": true,
+  "packageManager": "pnpm@10.16.0",
+  "pnpm": {
+    "overrides": {
+      "rollup": "npm:@rollup/wasm-node"
+    }
+  }
+}

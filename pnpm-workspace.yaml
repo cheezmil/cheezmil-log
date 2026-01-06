@@ -1,0 +1,6 @@
+packages:
+  - 'cheezmil-log-fe'
+  - 'cheezmil-log-cli'
+  - 'cheezmil-log-cli/platforms/**'
+  - 'cheezmil-log-sdk'
+  - 'cheezmil-log-sdk/packages/**'

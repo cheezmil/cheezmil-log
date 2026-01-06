@@ -1,0 +1,49 @@
+import { Tooltip } from 'antd'
+
+## Getting Started#start-using
+
+### Step 1#step-1
+
+Install the dependency in your project:
+
+:::code-group
+
+```bash yarn
+yarn add @cheezmil/cheezmil-log-react-native@latest
+```
+
+```bash npm
+npm install @cheezmil/cheezmil-log-react-native@latest
+```
+
+:::
+
+### Step 2#step-2
+
+Import and instantiate the SDK in the entry file. You can customize the SDK's behavior through [configuration]({VITE_SDK_RN_REPO}) options:
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+If you are using `@react-native-async-storage/async-storage`, we provide a separate [plugin]({VITE_PLUGIN_RN_STORAGE}):
+
+```js
+import CheezmilLog from '@cheezmil/cheezmil-log-react-native';
+import RNAsyncStoragePlugin from '@cheezmil/cheezmil-log-plugin-rn-async-storage';
+
+CheezmilLog.registerPlugin(new RNAsyncStoragePlugin())
+new CheezmilLog({
+  api: "{deployPath}",
+  enableSSL: {enableSSL},
+})
+```
+
+That's the complete process to integrate CheezmilLog into a react native project.
+
+Once integrated, click on the top menu <Tooltip title="Menu is hidden by default and will be visible after deployment." color="purple"><a href="javascript:void(0)">Debugging</a></Tooltip> to use it!

@@ -1,0 +1,18 @@
+{
+	"compilerOptions": {
+		"outDir": "lib",
+		"declaration": true,
+		"module": "esnext",
+		"target": "esnext",
+		"lib": ["es6", "dom"],
+		"jsx": "react",
+		"allowSyntheticDefaultImports": true,
+		"moduleResolution": "node",
+		"forceConsistentCasingInFileNames": true,
+		"noImplicitReturns": true,
+		"noImplicitThis": false,
+		"experimentalDecorators": true,
+		"strictNullChecks": true
+	},
+	"include": ["src/**/*"]
+}

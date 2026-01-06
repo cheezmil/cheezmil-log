@@ -1,0 +1,8 @@
+settings:
+  home:
+    # Default page when you enter the panel.
+    defaultHomePath: /room-list
+  miniProgram:
+    # Hide the tip about installing @cheezmil/cheezmil-log-plugin-mp-eval.
+    hideMPEvalPluginTip: false
+

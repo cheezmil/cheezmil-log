@@ -1,0 +1,117 @@
+[license-img]: https://img.shields.io/github/license/cheezmil/cheezmil-log-web?label=License
+[license-url]: https://github.com/cheezmil/cheezmil-log/blob/main/LICENSE
+[release-img]: https://img.shields.io/github/package-json/v/cheezmil/cheezmil-log-web/release?label=Release
+[release-url]: https://github.com/cheezmil/cheezmil-log/blob/release/package.json
+[browser-ver-img]: https://img.shields.io/npm/v/@cheezmil/cheezmil-log-browser?label=Browser&color=orange
+[browser-ver-url]: https://npmjs.com/package/@cheezmil/cheezmil-log-browser
+[uniapp-ver-img]: https://img.shields.io/npm/v/@cheezmil/cheezmil-log-uniapp?label=UniApp&color=green
+[uniapp-ver-url]: https://npmjs.com/package/@cheezmil/cheezmil-log-uniapp
+[wechat-ver-img]: https://img.shields.io/npm/v/@cheezmil/cheezmil-log-wechat?label=Wechat&color=green
+[wechat-ver-url]: https://npmjs.com/package/@cheezmil/cheezmil-log-wechat
+[alipay-ver-img]: https://img.shields.io/npm/v/@cheezmil/cheezmil-log-alipay?label=Alipay&color=blue
+[alipay-ver-url]: https://npmjs.com/package/@cheezmil/cheezmil-log-alipay
+[taro-ver-img]: https://img.shields.io/npm/v/@cheezmil/cheezmil-log-taro?label=Taro&color=blue
+[taro-ver-url]: https://npmjs.com/package/@cheezmil/cheezmil-log-taro
+[harmony-ver-img]: https://harmony.blucas.me/badge/version/@huolala/cheezmil-log-harmony?label=Harmony&color=black
+[harmony-ver-url]: https://ohpm.openharmony.cn/#/cn/detail/@huolala%2Fcheezmil-log-harmony
+[api-ver-img]: https://img.shields.io/github/v/tag/cheezmil/cheezmil-log-api?label=API
+[api-ver-url]: https://github.com/cheezmil/cheezmil-log-api/tags
+[node-deploy]: https://img.shields.io/badge/Node_Deploy-Install-CB3937
+[node-deploy-url]: https://cheezmillog.huolala.cn/#/docs/deploy-with-node
+[docker-deploy]: https://img.shields.io/badge/Docker_Deploy-Install-1E63ED
+[docker-deploy-url]: https://cheezmillog.huolala.cn/#/docs/deploy-with-docker
+[bt-deploy]: https://img.shields.io/badge/BT_Deploy-Install-20a53a
+[bt-deploy-url]: https://cheezmillog.huolala.cn/#/docs/deploy-with-baota
+
+
+import React from 'react';
+import { Flex } from 'antd';
+import bannerImg from '@/assets/image/doc-banner.png';
+
+import logo from '@/assets/image/logo.webp';
+import consoleImg from '@/assets/image/screenshot/console-panel.png';
+import networkImg from '@/assets/image/screenshot/network-panel.png';
+import pageImg from '@/assets/image/screenshot/page-panel.png';
+import storageImg from '@/assets/image/screenshot/storage-panel.png';
+import systemImg from '@/assets/image/screenshot/system-panel.png';
+import whyIsCheezmilLogImg from '@/assets/image/screenshot/why-is-cheezmillog-zh.png';
+import offlineImg from '@/assets/image/screenshot/offline-panel.png';
+
+export const githubUrl = import.meta.env.VITE_GITHUB_REPO;
+
+<div align="center">
+  <img src={logo} height="100" />
+  <h1>Cheezmil Log</h1>
+  <h5>必ず役立つリモートデバッグプラットフォーム。</h5>
+</div>
+
+## Cheezmil Logとは？#what-is-cheezmil-log
+
+**CheezmilLog**は、[Web](./browser)、[ミニプログラム](./miniprogram)、[React Native](./react-native)、[Harmony OS App](./harmony)などの複数のプラットフォームに対応したオープンソースのリモートデバッグツールです。
+
+ネイティブAPIのラッパーを基にして、ネイティブメソッドの呼び出し時のパラメータをフィルタリング・変換し、標準形式に整えてデバッグクライアントに送信します。デバッグクライアントは、ローカルコンソールのようなインターフェースを通じてデータを直感的に表示します。
+
+## なぜCheezmil Logなのか？#why-is-cheezmil-log
+
+> 百聞は一見にしかず。
+
+<a href={whyIsCheezmilLogImg} target="_blank">
+  <img src={whyIsCheezmilLogImg} />
+</a>
+
+## いつ使用するか？#when-to-use
+
+*ローカルでコンソールデバッグができないシーンは、すべて**CheezmilLog**が活躍できる場面です！*
+以下のようなシーンケースを見てみましょう：
+
+- **H5、Webviewアプリケーションのローカルデバッグ**：モバイル端末の画面が小さすぎ、従来のデバッグパネルは操作が不便で、表示が悪く、情報の切り捨てが発生しやすいです。
+- **リモートワーク、地域間協力**：従来のコミュニケーション方法（メール、電話、ビデオ会議）は効率が低く、障害情報が不完全で、誤解や誤判断が起こりやすいです。
+- **ユーザー端末での白画面問題のトラブルシューティング**：データモニタリング、ログ分析などの従来の方法は、トラブルシューティングチームがビジネスと技術を深く理解することに依存しており、特定効率が低くなります。
+
+CheezmilLogの目標は、上記のようなシーンに関わる人々をサポートすることです。
+
+## 機能概要#page-overview
+
+CheezmilLogはデバッグ機能を提供する基盤の上で、**オンラインリアルタイムデバッグ**と**オフラインログリプレイ**の2つのシナリオに拡張しています！
+
+### 1. オンラインリアルタイムデバッグ#online-debugging
+
+- Consoleパネル: `console.<log | info | warn | error | debug>`で出力されたログ情報を表示し、クライアントに実行するコードを送信できます。
+
+<a href={consoleImg} target="_blank">
+  <img src={consoleImg} />
+</a>
+
+- Networkパネル: クライアントから送信されたネットワークリクエスト情報を表示します。
+
+<a href={networkImg} target="_blank">
+  <img src={networkImg} />
+</a>
+
+- Elementパネル: クライアントの現在のインターフェースを表示し、HTMLノードツリーを確認できます。
+
+<a href={pageImg} target="_blank">
+  <img src={pageImg} />
+</a>
+
+- Storageパネル: クライアントのローカルキャッシュデータを確認します。
+
+<a href={storageImg} target="_blank">
+  <img src={storageImg} />
+</a>
+
+- Systemsパネル: クライアントのシステム情報を表示し、互換性を確認します。
+
+<a href={systemImg} target="_blank">
+  <img src={systemImg} />
+</a>
+
+さらに、新しいデータが追加されたり、データが変更されたりした場合、リアルタイムで通知を受け取ることができます。
+
+### 2. オフラインログリプレイ#offline-debugging
+
+<a href={offlineImg} target="_blank">
+  <img src={offlineImg} />
+</a>
+
+柔軟性が高く、再生の進行状況はあなたがコントロールでき、プログレスバーの再生に合わせて、クライアントの操作軌跡と対応するデータを確認することができます。
